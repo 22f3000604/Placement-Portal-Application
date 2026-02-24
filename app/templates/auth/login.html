@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Login — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo"><i class="bi bi-mortarboard-fill"></i></div>
+            <h2>Welcome Back</h2>
+            <p>Sign in to your Placement Portal account</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="you@example.com") }}
+                {% for error in form.email.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-4">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control", placeholder="••••••••") }}
+                {% for error in form.password.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary w-100 py-2") }}
+        </form>
+
+        <div class="auth-links">
+            <p>Don't have an account?</p>
+            <a href="{{ url_for('auth.register_student') }}" class="btn btn-outline-primary btn-sm me-2 mt-1">Register
+                as Student</a>
+            <a href="{{ url_for('auth.register_company') }}" class="btn btn-outline-primary btn-sm mt-1">Register as
+                Company</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

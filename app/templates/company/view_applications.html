@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Applications for {{ drive.job_title }} — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-file-earmark-text me-2"></i>{{ drive.job_title }}</h1>
+    <p>
+        <span class="badge badge-status-{{ drive.status }} me-2">{{ drive.status | upper }}</span>
+        Deadline: {{ drive.deadline.strftime('%d %b %Y') }}
+        &middot; {{ applications | length }} application{{ 's' if applications | length != 1 }}
+    </p>
+</div>
+
+<a href="{{ url_for('company.dashboard') }}" class="btn btn-outline-secondary btn-sm mb-3">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+</a>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Roll No</th>
+                    <th>Branch</th>
+                    <th>CGPA</th>
+                    <th>Resume</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td><strong>{{ app.student.full_name }}</strong></td>
+                    <td>{{ app.student.roll_number }}</td>
+                    <td>{{ app.student.branch }}</td>
+                    <td>{{ app.student.cgpa }}</td>
+                    <td>
+                        {% if app.student.resume_path %}
+                        <a href="{{ url_for('static', filename='uploads/' + app.student.resume_path) }}" target="_blank"
+                            class="btn btn-outline-primary btn-action">
+                            <i class="bi bi-download"></i> Resume
+                        </a>
+                        {% else %}
+                        <span class="text-muted small">Not uploaded</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge badge-status-{{ app.status }}">
+                            {{ app.status | upper }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            {% if app.status != 'shortlisted' %}
+                            <form method="POST" action="{{ url_for('company.update_application', id=app.id) }}">
+                                <input type="hidden" name="status" value="shortlisted">
+                                <button class="btn btn-info btn-action text-white" title="Shortlist">
+                                    <i class="bi bi-star"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                            {% if app.status != 'selected' %}
+                            <form method="POST" action="{{ url_for('company.update_application', id=app.id) }}">
+                                <input type="hidden" name="status" value="selected">
+                                <button class="btn btn-success btn-action" title="Select">
+                                    <i class="bi bi-check-lg"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                            {% if app.status != 'rejected' %}
+                            <form method="POST" action="{{ url_for('company.update_application', id=app.id) }}">
+                                <input type="hidden" name="status" value="rejected">
+                                <button class="btn btn-danger btn-action" title="Reject">
+                                    <i class="bi bi-x-lg"></i>
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <p>No applications received for this drive yet</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

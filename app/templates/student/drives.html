@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Browse Drives — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-briefcase me-2"></i>Browse Placement Drives</h1>
+    <p>All currently open placement opportunities</p>
+</div>
+
+{% if drives %}
+<div class="row g-3">
+    {% for drive in drives %}
+    <div class="col-lg-6">
+        <div class="card drive-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h6 class="mb-1">{{ drive.job_title }}</h6>
+                        <p class="text-muted small mb-0">{{ drive.company.company_name }}</p>
+                    </div>
+                    <span class="badge badge-status-approved">OPEN</span>
+                </div>
+
+                {% if drive.description %}
+                <p class="text-muted small mt-2 mb-2">{{ drive.description[:200] }}{% if drive.description|length > 200
+                    %}...{% endif %}</p>
+                {% endif %}
+
+                {% if drive.eligibility_criteria %}
+                <p class="small mb-2"><strong>Eligibility:</strong> {{ drive.eligibility_criteria[:150] }}</p>
+                {% endif %}
+
+                <div class="drive-meta">
+                    {% if drive.salary_package %}<span><i class="bi bi-currency-rupee"></i> {{ drive.salary_package
+                        }}</span>{% endif %}
+                    {% if drive.location %}<span><i class="bi bi-geo-alt"></i> {{ drive.location }}</span>{% endif %}
+                    <span><i class="bi bi-calendar"></i> Due: {{ drive.deadline.strftime('%d %b %Y') }}</span>
+                    <span><i class="bi bi-mortarboard"></i> Min CGPA: {{ drive.min_cgpa }}</span>
+                </div>
+
+                <div class="mt-3">
+                    {% if drive.id in applied_drive_ids %}
+                    <button class="btn btn-outline-secondary btn-sm" disabled>
+                        <i class="bi bi-check-circle"></i> Already Applied
+                    </button>
+                    {% elif profile.cgpa < drive.min_cgpa %} <button class="btn btn-outline-warning btn-sm" disabled>
+                        <i class="bi bi-exclamation-triangle"></i> CGPA Below Requirement ({{ drive.min_cgpa }} needed)
+                        </button>
+                        {% else %}
+                        <form method="POST" action="{{ url_for('student.apply_drive', id=drive.id) }}" class="d-inline">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="bi bi-send"></i> Apply Now
+                            </button>
+                        </form>
+                        {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <div class="empty-state">
+        <i class="bi bi-briefcase"></i>
+        <p>No placement drives are currently open. Check back later!</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

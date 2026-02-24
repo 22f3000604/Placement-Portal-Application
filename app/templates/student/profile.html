@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}My Profile — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-person me-2"></i>My Profile</h1>
+    <p>Update your information and upload your resume</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('student.profile') }}" enctype="multipart/form-data">
+                    {{ form.hidden_tag() }}
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            {{ form.full_name.label(class="form-label") }}
+                            {{ form.full_name(class="form-control") }}
+                            {% for error in form.full_name.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Roll Number</label>
+                            <input type="text" class="form-control" value="{{ profile.roll_number }}" disabled>
+                            <small class="text-muted">Cannot be changed</small>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            {{ form.branch.label(class="form-label") }}
+                            {{ form.branch(class="form-select") }}
+                            {% for error in form.branch.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.cgpa.label(class="form-label") }}
+                            {{ form.cgpa(class="form-control", step="0.01") }}
+                            {% for error in form.cgpa.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            {{ form.phone.label(class="form-label") }}
+                            {{ form.phone(class="form-control") }}
+                            {% for error in form.phone.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.resume.label(class="form-label") }}
+                        {{ form.resume(class="form-control") }}
+                        {% for error in form.resume.errors %}
+                        <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                        {% if profile.resume_path %}
+                        <div class="mt-2">
+                            <span class="badge bg-success"><i class="bi bi-file-earmark-check"></i> Current: {{
+                                profile.resume_path }}</span>
+                            <a href="{{ url_for('static', filename='uploads/' + profile.resume_path) }}" target="_blank"
+                                class="btn btn-outline-primary btn-action ms-2">
+                                <i class="bi bi-download"></i> Download
+                            </a>
+                        </div>
+                        {% else %}
+                        <small class="text-muted">Accepted formats: PDF, DOC, DOCX (max 5 MB)</small>
+                        {% endif %}
+                    </div>
+
+                    {{ form.submit(class="btn btn-primary px-4") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

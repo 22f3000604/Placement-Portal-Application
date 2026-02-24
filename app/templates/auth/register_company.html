@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Company Registration — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 540px;">
+        <div class="auth-header">
+            <div class="logo"><i class="bi bi-building-fill"></i></div>
+            <h2>Company Registration</h2>
+            <p>Register your company to post placement drives</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('auth.register_company') }}">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                {{ form.company_name.label(class="form-label") }}
+                {{ form.company_name(class="form-control", placeholder="Acme Technologies") }}
+                {% for error in form.company_name.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control", placeholder="hr@company.com") }}
+                {% for error in form.email.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {{ form.password(class="form-control", placeholder="Min 6 characters") }}
+                    {% for error in form.password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    {{ form.confirm_password(class="form-control", placeholder="Re-enter password") }}
+                    {% for error in form.confirm_password.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.industry.label(class="form-label") }}
+                    {{ form.industry(class="form-control", placeholder="Information Technology") }}
+                    {% for error in form.industry.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.website.label(class="form-label") }}
+                    {{ form.website(class="form-control", placeholder="https://company.com") }}
+                    {% for error in form.website.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.hr_name.label(class="form-label") }}
+                    {{ form.hr_name(class="form-control", placeholder="Jane Smith") }}
+                    {% for error in form.hr_name.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.hr_phone.label(class="form-label") }}
+                    {{ form.hr_phone(class="form-control", placeholder="9876543210") }}
+                    {% for error in form.hr_phone.errors %}
+                    <div class="text-danger small mt-1">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                {{ form.description.label(class="form-label") }}
+                {{ form.description(class="form-control", rows="3", placeholder="Brief description of your company...")
+                }}
+                {% for error in form.description.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            {{ form.submit(class="btn btn-primary w-100 py-2") }}
+        </form>
+
+        <div class="auth-links">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>
+            <br>
+            <small>Are you a student? <a href="{{ url_for('auth.register_student') }}">Register here</a></small>
+        </div>
+    </div>
+</div>
+{% endblock %}

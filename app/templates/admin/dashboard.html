@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h1>
+    <p>Overview of the placement portal activity</p>
+</div>
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-icon"><i class="bi bi-people"></i></div>
+            <div class="stat-value">{{ stats.total_students }}</div>
+            <div class="stat-label">Students</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-info">
+            <div class="stat-value">{{ stats.total_companies }}</div>
+            <div class="stat-label">Companies</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-value">{{ stats.total_drives }}</div>
+            <div class="stat-label">Drives</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-secondary">
+            <div class="stat-value">{{ stats.total_applications }}</div>
+            <div class="stat-label">Applications</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-warning">
+            <div class="stat-value">{{ stats.pending_companies }}</div>
+            <div class="stat-label">Pending Co.</div>
+        </div>
+    </div>
+    <div class="col-md-4 col-lg-2">
+        <div class="stat-card bg-gradient-danger">
+            <div class="stat-value">{{ stats.pending_drives }}</div>
+            <div class="stat-label">Pending Drives</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Links -->
+<div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin.companies') }}" class="text-decoration-none">
+            <div class="card text-center p-4">
+                <i class="bi bi-building text-primary" style="font-size: 2rem;"></i>
+                <h6 class="mt-2 mb-0 text-dark">Manage Companies</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin.students') }}" class="text-decoration-none">
+            <div class="card text-center p-4">
+                <i class="bi bi-people text-success" style="font-size: 2rem;"></i>
+                <h6 class="mt-2 mb-0 text-dark">Manage Students</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin.drives') }}" class="text-decoration-none">
+            <div class="card text-center p-4">
+                <i class="bi bi-briefcase text-info" style="font-size: 2rem;"></i>
+                <h6 class="mt-2 mb-0 text-dark">Manage Drives</h6>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <a href="{{ url_for('admin.applications') }}" class="text-decoration-none">
+            <div class="card text-center p-4">
+                <i class="bi bi-file-earmark-text text-warning" style="font-size: 2rem;"></i>
+                <h6 class="mt-2 mb-0 text-dark">All Applications</h6>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

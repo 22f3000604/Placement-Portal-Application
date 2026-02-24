@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Company Dashboard — Placement Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1><i class="bi bi-building me-2"></i>{{ profile.company_name }}</h1>
+    <p>
+        <span class="badge badge-status-{{ profile.approval_status }} me-2">{{ profile.approval_status | upper }}</span>
+        {% if profile.is_blacklisted %}<span class="badge bg-danger">BLACKLISTED</span>{% endif %}
+        {% if profile.industry %}<span class="text-muted">{{ profile.industry }}</span>{% endif %}
+    </p>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-primary">
+            <div class="stat-value">{{ drive_data | length }}</div>
+            <div class="stat-label">Total Drives</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-success">
+            <div class="stat-value">{{ drive_data | selectattr('drive.status', 'equalto', 'approved') | list | length }}
+            </div>
+            <div class="stat-label">Approved Drives</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card bg-gradient-info">
+            <div class="stat-value">{{ drive_data | sum(attribute='app_count') }}</div>
+            <div class="stat-label">Total Applications</div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Your Placement Drives</h5>
+    <a href="{{ url_for('company.create_drive') }}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i> Create Drive
+    </a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Package</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Applications</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in drive_data %}
+                <tr>
+                    <td><strong>{{ item.drive.job_title }}</strong></td>
+                    <td>{{ item.drive.salary_package or '—' }}</td>
+                    <td>{{ item.drive.deadline.strftime('%d %b %Y') }}</td>
+                    <td>
+                        <span class="badge badge-status-{{ item.drive.status }}">
+                            {{ item.drive.status | upper }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-primary rounded-pill">{{ item.app_count }}</span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('company.view_applications', id=item.drive.id) }}"
+                            class="btn btn-outline-primary btn-action">
+                            <i class="bi bi-eye"></i> View
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <i class="bi bi-briefcase"></i>
+                            <p>No drives yet. <a href="{{ url_for('company.create_drive') }}">Create your first
+                                    drive</a></p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
