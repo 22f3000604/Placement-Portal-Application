@@ -98,6 +98,7 @@ class Application(db.Model):
     student_id = db.Column(db.Integer, db.ForeignKey('student_profiles.id'), nullable=False)
     drive_id = db.Column(db.Integer, db.ForeignKey('placement_drives.id'), nullable=False)
     status = db.Column(db.String(20), default='applied')  # 'applied', 'shortlisted', 'selected', 'rejected'
+    resume_path = db.Column(db.String(255))  # per-application resume upload
     applied_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     # Prevent duplicate applications

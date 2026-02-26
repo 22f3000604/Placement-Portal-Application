@@ -85,3 +85,11 @@ class StudentProfileForm(FlaskForm):
         FileAllowed(['pdf', 'doc', 'docx'], 'Only PDF, DOC and DOCX files are allowed.')
     ])
     submit = SubmitField('Update Profile')
+
+
+class ApplicationForm(FlaskForm):
+    resume = FileField('Attach Resume (PDF/DOC)', validators=[
+        DataRequired('Please upload your resume to apply.'),
+        FileAllowed(['pdf', 'doc', 'docx'], 'Only PDF, DOC and DOCX files are allowed.')
+    ])
+    submit = SubmitField('Apply')

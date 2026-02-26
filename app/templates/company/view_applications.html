@@ -39,10 +39,15 @@
                     <td>{{ app.student.branch }}</td>
                     <td>{{ app.student.cgpa }}</td>
                     <td>
-                        {% if app.student.resume_path %}
-                        <a href="{{ url_for('static', filename='uploads/' + app.student.resume_path) }}" target="_blank"
+                        {% if app.resume_path %}
+                        <a href="{{ url_for('static', filename='uploads/' + app.resume_path) }}" target="_blank"
                             class="btn btn-outline-primary btn-action">
                             <i class="bi bi-download"></i> Resume
+                        </a>
+                        {% elif app.student.resume_path %}
+                        <a href="{{ url_for('static', filename='uploads/' + app.student.resume_path) }}" target="_blank"
+                            class="btn btn-outline-secondary btn-action">
+                            <i class="bi bi-download"></i> Profile Resume
                         </a>
                         {% else %}
                         <span class="text-muted small">Not uploaded</span>

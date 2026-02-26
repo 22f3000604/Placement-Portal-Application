@@ -47,10 +47,18 @@
                         <i class="bi bi-exclamation-triangle"></i> CGPA Below Requirement ({{ drive.min_cgpa }} needed)
                         </button>
                         {% else %}
-                        <form method="POST" action="{{ url_for('student.apply_drive', id=drive.id) }}" class="d-inline">
-                            <button type="submit" class="btn btn-primary btn-sm">
-                                <i class="bi bi-send"></i> Apply Now
-                            </button>
+                        <form method="POST" action="{{ url_for('student.apply_drive', id=drive.id) }}" class="d-inline"
+                            enctype="multipart/form-data">
+                            {{ drive_forms[drive.id].hidden_tag() }}
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="input-group input-group-sm" style="max-width: 220px;">
+                                    <input type="file" name="resume" class="form-control form-control-sm"
+                                        accept=".pdf,.doc,.docx">
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">
+                                    <i class="bi bi-send"></i> Apply
+                                </button>
+                            </div>
                         </form>
                         {% endif %}
                 </div>

@@ -6,7 +6,7 @@ from werkzeug.utils import secure_filename
 from app import db
 from app.student import student_bp
 from app.models import PlacementDrive, Application
-from app.forms import StudentProfileForm
+from app.forms import StudentProfileForm, ApplicationForm
 
 
 def student_required(f):
@@ -37,11 +37,15 @@ def dashboard():
     my_applications = profile.applications.all()
     applied_drive_ids = {app.drive_id for app in my_applications}
 
+    # Create forms for each drive (needed for CSRF and file upload)
+    drive_forms = {drive.id: ApplicationForm() for drive in available_drives if drive.id not in applied_drive_ids}
+
     return render_template('student/dashboard.html',
                            profile=profile,
                            drives=available_drives,
                            my_applications=my_applications,
-                           applied_drive_ids=applied_drive_ids)
+                           applied_drive_ids=applied_drive_ids,
+                           drive_forms=drive_forms)
 
 
 @student_bp.route('/drives')
@@ -57,10 +61,14 @@ def drives():
 
     applied_drive_ids = {app.drive_id for app in profile.applications.all()}
 
+    # Create forms for each drive (needed for CSRF and file upload)
+    drive_forms = {drive.id: ApplicationForm() for drive in available_drives if drive.id not in applied_drive_ids}
+
     return render_template('student/drives.html',
                            drives=available_drives,
                            applied_drive_ids=applied_drive_ids,
-                           profile=profile)
+                           profile=profile,
+                           drive_forms=drive_forms)
 
 
 @student_bp.route('/drives/<int:id>/apply', methods=['POST'])
@@ -92,10 +100,25 @@ def apply_drive(id):
         flash('You have already applied to this drive.', 'info')
         return redirect(url_for('student.dashboard'))
 
+    form = ApplicationForm()
+
+    # Validate form (resume is required)
+    if not form.validate_on_submit():
+        flash('Please attach your resume (PDF/DOC/DOCX) to apply.', 'danger')
+        return redirect(url_for('student.dashboard'))
+
+    # Handle resume upload
+    file = form.resume.data
+    filename = secure_filename(f"{profile.roll_number}_drive{drive.id}_{file.filename}")
+    upload_folder = current_app.config['UPLOAD_FOLDER']
+    os.makedirs(upload_folder, exist_ok=True)
+    file.save(os.path.join(upload_folder, filename))
+
     application = Application(
         student_id=profile.id,
         drive_id=drive.id,
-        status='applied'
+        status='applied',
+        resume_path=filename
     )
     db.session.add(application)
     db.session.commit()
